@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slate Digital Design</title>
+<meta name="claude:search" content="A dark portfolio website for a web design studio that opens with a glitching bear logo intro. Visitors scroll through services, selected work, company pillars, process and contact details. Black and grey with scanlines, noise, RGB-split glitch effects and violet accents, like a cyberpunk agency site.">
+<meta name="description" content="Slate Digital Design. We design, manage, and host websites for businesses of every kind.">
+<link rel="icon" href="assets/bear.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050506; --bg2:#0b0b0d; --panel:#101013; --line:#1f1f24; --line2:#2c2c33;
+  --grey:#8a8a93; --grey2:#b9b9c2; --white:#ececf1; --violet:#8b4dff; --violet2:#a77bff;
+  --red:#ff2a55; --cyan:#22e6ff;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --disp:'Chakra Petch',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--grey2);font-family:var(--disp);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--violet);color:#fff}
+
+/* ---------- global FX layers ---------- */
+#noise{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90;opacity:.028;mix-blend-mode:screen}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:91;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.scan::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;
+  background:linear-gradient(to bottom,transparent,rgba(139,77,255,.05),transparent);animation:sweep 7s linear infinite}
+@keyframes sweep{to{top:100%}}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:89;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75))}
+
+/* ---------- INTRO ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro.out{animation:introOut .9s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes introOut{
+  0%{clip-path:inset(0 0 0 0)}
+  30%{clip-path:inset(48% 0 48% 0);filter:brightness(3)}
+  100%{clip-path:inset(50% 0 50% 0);filter:brightness(5)}
+}
+.boot{position:absolute;left:28px;top:24px;font-family:var(--mono);font-size:12px;line-height:1.7;color:#4a4a52;white-space:pre}
+.boot b{color:var(--violet2);font-weight:400}
+.skip{position:absolute;right:28px;bottom:24px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#3a3a42;text-transform:uppercase}
+.intro-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;opacity:0}
+.intro-stage.on{opacity:1}
+.glitch-img{position:relative;width:min(44vw,320px);aspect-ratio:900/945}
+.glitch-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.glitch-img .r,.glitch-img .c{mix-blend-mode:screen;opacity:.0}
+.glitch-img .r{filter:drop-shadow(0 0 0 var(--red)) sepia(1) saturate(20) hue-rotate(-50deg)}
+.glitch-img .c{filter:sepia(1) saturate(20) hue-rotate(140deg)}
+.on .glitch-img .base{animation:bearIn 2.4s steps(1) forwards}
+.on .glitch-img .r{animation:chanR 2.4s steps(1) forwards}
+.on .glitch-img .c{animation:chanC 2.4s steps(1) forwards}
+.glitch-img .s{opacity:0}
+.on .glitch-img .s1{animation:slice1 2.4s steps(1) forwards}
+.on .glitch-img .s2{animation:slice2 2.4s steps(1) forwards}
+.on .glitch-img .s3{animation:slice3 2.4s steps(1) forwards}
+@keyframes bearIn{
+  0%{opacity:0}5%{opacity:1;transform:translate(-14px,0) skewX(20deg)}8%{opacity:0}
+  14%{opacity:1;transform:translate(8px,0)}17%{opacity:.2}21%{opacity:1;transform:translate(0) scaleY(1.06)}
+  27%{transform:translate(-4px,2px)}30%{transform:none;filter:brightness(2)}33%{filter:none}
+  55%{transform:translate(6px,0) skewX(-6deg)}57%{transform:none}
+  78%{transform:translate(-3px,0)}80%,100%{transform:none;opacity:1}
+}
+@keyframes chanR{0%{opacity:0}5%{opacity:.8;transform:translate(-22px,4px)}12%{opacity:.6;transform:translate(10px,-3px)}
+  21%{opacity:.7;transform:translate(-8px,0)}30%{opacity:0}55%{opacity:.8;transform:translate(14px,0)}58%{opacity:0}78%{opacity:.6;transform:translate(-6px,0)}81%,100%{opacity:0}}
+@keyframes chanC{0%{opacity:0}5%{opacity:.8;transform:translate(20px,-4px)}12%{opacity:.6;transform:translate(-12px,3px)}
+  21%{opacity:.7;transform:translate(8px,0)}30%{opacity:0}55%{opacity:.8;transform:translate(-14px,0)}58%{opacity:0}78%{opacity:.6;transform:translate(6px,0)}81%,100%{opacity:0}}
+@keyframes slice1{0%,4%{opacity:0}6%{opacity:1;clip-path:inset(20% 0 70% 0);transform:translateX(40px)}10%{clip-path:inset(60% 0 30% 0);transform:translateX(-30px)}
+  15%{clip-path:inset(40% 0 52% 0);transform:translateX(18px)}19%{opacity:0}54%{opacity:1;clip-path:inset(10% 0 82% 0);transform:translateX(-36px)}58%,100%{opacity:0}}
+@keyframes slice2{0%,7%{opacity:0}9%{opacity:1;clip-path:inset(75% 0 12% 0);transform:translateX(-50px)}13%{clip-path:inset(30% 0 60% 0);transform:translateX(26px)}
+  18%{opacity:0}56%{opacity:1;clip-path:inset(66% 0 26% 0);transform:translateX(30px)}59%{opacity:0}77%{opacity:1;clip-path:inset(44% 0 50% 0);transform:translateX(-20px)}80%,100%{opacity:0}}
+@keyframes slice3{0%,11%{opacity:0}12%{opacity:1;clip-path:inset(5% 0 88% 0);transform:translateX(60px)}16%{clip-path:inset(85% 0 5% 0);transform:translateX(-24px)}20%,100%{opacity:0}}
+.eye-flash{position:absolute;left:62%;top:39%;width:12%;height:6%;border-radius:50%;background:var(--violet);filter:blur(14px);opacity:0}
+.on .eye-flash{animation:eye 3.4s ease-out forwards}
+@keyframes eye{0%,62%{opacity:0}68%{opacity:1}100%{opacity:.55}}
+
+.glitch-word{position:relative;width:min(70vw,420px);aspect-ratio:900/330;opacity:0}
+.glitch-word img{position:absolute;inset:0;width:100%;height:100%}
+.on .glitch-word{animation:wordIn .01s 1.25s forwards}
+.on .glitch-word .base{animation:wordJit 1.6s 1.25s steps(1) forwards}
+.on .glitch-word .s{animation:wordSlice 1.6s 1.25s steps(1) forwards}
+.glitch-word .s{opacity:0;mix-blend-mode:screen;filter:sepia(1) saturate(20) hue-rotate(140deg)}
+@keyframes wordIn{to{opacity:1}}
+@keyframes wordJit{0%{opacity:0}6%{opacity:1;transform:translateX(-20px) skewX(30deg)}10%{opacity:0}16%{opacity:1;transform:none;clip-path:inset(0 60% 0 0)}
+  22%{clip-path:inset(0 25% 0 0)}28%{clip-path:none;transform:translateX(5px)}32%{transform:none}60%{transform:translateX(-4px) skewX(-10deg)}63%,100%{transform:none;opacity:1}}
+@keyframes wordSlice{0%,4%{opacity:0}6%{opacity:.9;clip-path:inset(10% 0 60% 0);transform:translateX(30px)}12%{clip-path:inset(70% 0 5% 0);transform:translateX(-30px)}
+  18%{opacity:0}60%{opacity:.9;clip-path:inset(40% 0 40% 0);transform:translateX(16px)}64%,100%{opacity:0}}
+.intro-tag{font-family:var(--mono);font-size:11px;letter-spacing:.5em;color:#55555e;text-transform:uppercase;height:1em;opacity:0}
+.on .intro-tag{animation:wordIn .01s 2.4s forwards}
+.intro-bar{position:absolute;bottom:0;left:0;height:2px;background:var(--violet);width:0;box-shadow:0 0 12px var(--violet)}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);
+  background:linear-gradient(to bottom,rgba(5,5,6,.92),rgba(5,5,6,0));backdrop-filter:blur(2px)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:38px;filter:brightness(1.3)}
+.brand .wm{height:22px}
+.links{display:flex;gap:34px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.links a{color:var(--grey);position:relative;transition:color .2s}
+.links a:hover{color:var(--white)}
+.links a::before{content:"//";color:var(--violet);margin-right:6px;opacity:0;transition:opacity .2s}
+.links a:hover::before{opacity:1}
+.cta-sm{border:1px solid var(--line2);padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--white);transition:.2s}
+.cta-sm:hover{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet) inset,0 0 20px rgba(139,77,255,.25)}
+
+/* ---------- HERO ---------- */
+section{position:relative;padding:120px clamp(20px,6vw,96px)}
+.grid-bg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%);opacity:.55}
+#hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;padding-top:140px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:12px}
+.kicker i{width:8px;height:8px;background:var(--violet);display:inline-block;box-shadow:0 0 10px var(--violet);animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+h1{font-size:clamp(44px,7.4vw,112px);line-height:.92;font-weight:700;color:var(--white);letter-spacing:-.01em;margin:26px 0 28px;text-transform:uppercase}
+h1 .dim{color:#3b3b43}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0}
+.glitch::before{color:var(--red);mix-blend-mode:screen}
+.glitch::after{color:var(--cyan);mix-blend-mode:screen}
+.glitch.live::before{animation:gA 4s infinite steps(1)}
+.glitch.live::after{animation:gB 4s infinite steps(1)}
+@keyframes gA{0%,91%,100%{opacity:0}92%{opacity:.8;transform:translate(-4px,0);clip-path:inset(10% 0 60% 0)}94%{transform:translate(3px,0);clip-path:inset(55% 0 20% 0)}96%{opacity:0}}
+@keyframes gB{0%,91%,100%{opacity:0}92%{opacity:.8;transform:translate(4px,0);clip-path:inset(60% 0 10% 0)}94%{transform:translate(-3px,0);clip-path:inset(20% 0 55% 0)}96%{opacity:0}}
+.lede{max-width:560px;font-size:18px;line-height:1.65;color:var(--grey)}
+.lede strong{color:var(--white);font-weight:500}
+.hero-ctas{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 26px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:#000;background:var(--white);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:background .2s}
+.btn:hover{background:var(--violet2);animation:btnJit .3s steps(2) 1}
+@keyframes btnJit{50%{transform:translateX(3px) skewX(-8deg)}}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--violet);background:rgba(139,77,255,.08)}
+.hero-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hero-art .ring{position:absolute;inset:6%;border:1px solid var(--line2);border-radius:50%}
+.hero-art .ring.r2{inset:16%;border-style:dashed;border-color:#24242a;animation:spin 40s linear infinite}
+.hero-art .ring.r3{inset:-2%;border-color:transparent;border-top-color:var(--violet);border-right-color:rgba(139,77,255,.15);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-art .bear{position:relative;width:62%;filter:drop-shadow(0 0 40px rgba(0,0,0,.9))}
+.hero-art .bear img{width:100%;display:block}
+.hero-art .bear .ghost{position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
+.hero-art .bear.glitching .gr{opacity:.7;transform:translate(-8px,0);filter:sepia(1) saturate(20) hue-rotate(-50deg);clip-path:inset(30% 0 40% 0)}
+.hero-art .bear.glitching .gc{opacity:.7;transform:translate(8px,0);filter:sepia(1) saturate(20) hue-rotate(140deg);clip-path:inset(55% 0 20% 0)}
+.hero-art .bear.glitching .main{transform:translateX(3px) skewX(-3deg)}
+.hero-art .eye{position:absolute;left:63%;top:39.5%;width:9%;height:4%;border-radius:50%;background:var(--violet);filter:blur(10px);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.coords{position:absolute;font-family:var(--mono);font-size:10px;color:#44444c;letter-spacing:.15em}
+.coords.tl{top:2%;left:0}.coords.br{bottom:2%;right:0;text-align:right}
+.scroll-hint{position:absolute;bottom:34px;left:clamp(20px,6vw,96px);font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:#4a4a52;text-transform:uppercase;display:flex;gap:12px;align-items:center}
+.scroll-hint span{width:1px;height:38px;background:linear-gradient(var(--violet),transparent);animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marquee .track{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;font-family:var(--mono);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#4f4f58}
+.marquee .track b{color:var(--violet);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- SECTION HEADS ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:64px;flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--violet2)}
+h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transform:uppercase;font-weight:700;margin-top:14px}
+.sec-head p{max-width:420px;color:var(--grey);line-height:1.6}
+
+/* ---------- SERVICES ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.svc{position:relative;padding:44px 36px 48px;border-right:1px solid var(--line);overflow:hidden;transition:background .3s}
+.svc:last-child{border-right:0}
+.svc:hover{background:var(--panel)}
+.svc::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--violet);transition:width .5s cubic-bezier(.7,0,.3,1)}
+.svc:hover::after{width:100%}
+.svc .idx{font-family:var(--mono);font-size:11px;color:#4a4a52;letter-spacing:.2em}
+.svc h3{font-size:30px;color:var(--white);margin:30px 0 14px;text-transform:uppercase;letter-spacing:.02em}
+.svc p{line-height:1.65;color:var(--grey)}
+.svc ul{list-style:none;margin-top:26px;font-family:var(--mono);font-size:12px;color:#6b6b74;line-height:2.1}
+.svc li::before{content:"> ";color:var(--violet)}
+.svc .icon{width:44px;height:44px;border:1px solid var(--line2);display:grid;place-items:center;margin-top:24px}
+.svc .icon svg{width:22px;height:22px;stroke:var(--grey2);fill:none;stroke-width:1.5}
+
+/* ---------- WORK ---------- */
+#work{background:var(--bg2)}
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.case{position:relative;grid-column:span 6;background:var(--panel);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:border-color .3s}
+.case.wide{grid-column:span 7}.case.narrow{grid-column:span 5}
+.case:hover{border-color:var(--line2)}
+.case .shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a0a0c}
+.case .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05) brightness(.8);transition:filter .5s,transform .8s}
+.case:hover .shot img{filter:grayscale(.2) brightness(1);transform:scale(1.03)}
+/* placeholder browser mock for when there is no screenshot yet */
+.mock{position:absolute;inset:8% 8% 0;background:#111115;border:1px solid #23232a;border-bottom:0;display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.case:hover .mock{transform:translateY(-10px)}
+.mock .bar{height:22px;border-bottom:1px solid #23232a;display:flex;align-items:center;gap:5px;padding:0 10px}
+.mock .bar i{width:6px;height:6px;border-radius:50%;background:#2c2c33}
+.mock .body{flex:1;padding:18px;display:grid;gap:10px;align-content:start}
+.mock .ln{height:8px;background:#1c1c22}
+.mock .ln.h{height:22px;width:60%;background:#26262d}
+.mock .ln.a{width:28%;background:var(--violet);opacity:.6;height:10px}
+.mock .blk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.mock .blk span{aspect-ratio:4/3;background:#18181d;border:1px solid #202026}
+.case .shot .scan-hover{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(139,77,255,.08) 0 2px,transparent 2px 4px);opacity:0;transition:opacity .3s}
+.case:hover .scan-hover{opacity:1}
+.case.glitching .shot{animation:shotG .35s steps(3)}
+@keyframes shotG{33%{clip-path:inset(20% 0 50% 0);transform:translateX(-10px)}66%{clip-path:inset(60% 0 10% 0);transform:translateX(10px)}}
+.case .meta{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-top:1px solid var(--line)}
+.case h4{color:var(--white);font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+.case .tags{font-family:var(--mono);font-size:11px;color:#62626b;letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
+.case .arrow{width:42px;height:42px;border:1px solid var(--line2);display:grid;place-items:center;transition:.3s;color:var(--grey)}
+.case:hover .arrow{background:var(--white);color:#000;transform:rotate(-45deg)}
+.case .badge{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.2em;padding:5px 9px;background:rgba(0,0,0,.6);border:1px solid #2a2a31;color:var(--grey2);text-transform:uppercase}
+
+/* ---------- PILLARS ---------- */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pillar{position:relative;padding:34px 28px 38px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),transparent);min-height:330px;display:flex;flex-direction:column;overflow:hidden}
+.pillar .big{position:absolute;right:-10px;bottom:-34px;font-size:150px;font-weight:700;color:#121216;line-height:1;transition:color .4s}
+.pillar:hover .big{color:#1a1622}
+.pillar .k{font-family:var(--mono);font-size:11px;color:var(--violet2);letter-spacing:.25em}
+.pillar h3{color:var(--white);font-size:26px;text-transform:uppercase;margin:22px 0 14px;position:relative}
+.pillar p{line-height:1.65;color:var(--grey);position:relative}
+.pillar .corner{position:absolute;width:14px;height:14px;border-color:var(--grey);opacity:.0;transition:opacity .3s}
+.pillar:hover .corner{opacity:1}
+.corner.a{top:-1px;left:-1px;border-top:1px solid;border-left:1px solid}
+.corner.b{bottom:-1px;right:-1px;border-bottom:1px solid;border-right:1px solid}
+
+/* ---------- ABOUT / STATS ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about blockquote{font-size:clamp(26px,3vw,40px);line-height:1.25;color:var(--white);font-weight:500}
+.about blockquote em{font-style:normal;color:var(--violet2)}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stat{padding:34px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat .n{font-size:58px;font-weight:700;color:var(--white);line-height:1}
+.stat .n sup{font-size:24px;color:var(--violet2);vertical-align:top}
+.stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#62626b;text-transform:uppercase;margin-top:12px}
+
+/* ---------- PROCESS ---------- */
+.process{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.process::before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:var(--line2)}
+.step{padding-right:30px;position:relative}
+.step .dot{width:45px;height:45px;border:1px solid var(--line2);background:var(--bg);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--white);position:relative}
+.step:hover .dot{border-color:var(--violet);box-shadow:0 0 18px rgba(139,77,255,.3)}
+.step h4{color:var(--white);text-transform:uppercase;font-size:20px;margin:26px 0 10px}
+.step p{color:var(--grey);line-height:1.6;font-size:15px}
+
+/* ---------- CONTACT ---------- */
+#contact{text-align:center;padding:160px 20px;overflow:hidden}
+#contact h2{font-size:clamp(44px,9vw,140px);line-height:.9}
+#contact p{color:var(--grey);margin:26px auto 46px;max-width:520px;line-height:1.6}
+.term{max-width:620px;margin:60px auto 0;text-align:left;border:1px solid var(--line2);background:#08080a;font-family:var(--mono);font-size:13px}
+.term .tb{padding:10px 14px;border-bottom:1px solid var(--line);color:#4a4a52;font-size:11px;letter-spacing:.15em;display:flex;justify-content:space-between}
+.term .tx{padding:18px;color:var(--grey2);line-height:1.9}
+.term .tx .p{color:var(--violet2)}
+.term .tx a{color:var(--white);border-bottom:1px dashed #555}
+.term .tx a:hover{color:var(--violet2);border-color:var(--violet2)}
+.caret{display:inline-block;width:8px;height:15px;background:var(--grey2);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+
+footer{border-top:1px solid var(--line);padding:34px clamp(20px,6vw,96px);display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:#4a4a52;text-transform:uppercase;flex-wrap:wrap;gap:16px}
+footer img{height:28px;opacity:.7}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  #hero{grid-template-columns:1fr;text-align:left}
+  .hero-art{max-width:380px;margin:0 auto;order:-1}
+  .services,.pillars,.process{grid-template-columns:1fr 1fr}
+  .svc{border-bottom:1px solid var(--line)}
+  .about{grid-template-columns:1fr;gap:50px}
+  .case,.case.wide,.case.narrow{grid-column:span 12}
+  .links{display:none}
+  .process::before{display:none}.step{margin-bottom:40px}
+}
+@media (max-width:600px){
+  .services,.pillars,.process{grid-template-columns:1fr}
+  .svc{border-right:0}
+  section{padding:90px 20px}
+  .brand .wm{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ============ INTRO ============ -->
+<div id="intro" aria-hidden="true">
+  <div class="boot" id="boot"></div>
+  <div class="intro-stage" id="stage">
+    <div class="glitch-img">
+      <img class="base" src="assets/bear.png" alt="">
+      <img class="r" src="assets/bear.png" alt="">
+      <img class="c" src="assets/bear.png" alt="">
+      <img class="s s1" src="assets/bear.png" alt="">
+      <img class="s s2" src="assets/bear.png" alt="">
+      <img class="s s3" src="assets/bear.png" alt="">
+      <div class="eye-flash"></div>
+    </div>
+    <div class="glitch-word">
+      <img class="base" src="assets/wordmark.png" alt="">
+      <img class="s" src="assets/wordmark.png" alt="">
+    </div>
+    <div class="intro-tag" id="introTag"></div>
+  </div>
+  <div class="skip">[ click to skip ]</div>
+  <div class="intro-bar" id="introBar"></div>
+</div>
+
+<canvas id="noise"></canvas>
+<div class="scan"></div>
+<div class="vignette"></div>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <a href="#hero" class="brand"><img src="assets/bear.png" alt="Slate bear"><img class="wm" src="assets/wordmark.png" alt="Slate Digital Design"></a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#pillars">Pillars</a>
+    <a href="#process">Process</a>
+  </div>
+  <a href="#contact" class="cta-sm">Start a project</a>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div>
+    <div class="kicker rv"><i></i>Design / Manage / Host</div>
+    <h1 class="rv d1">
+      <span class="glitch live" data-text="Built quiet.">Built quiet.</span><br>
+      <span class="dim">Hits</span> <span class="glitch live" data-text="loud." style="color:var(--violet2)">loud.</span>
+    </h1>
+    <p class="lede rv d2">Slate is a team of young entrepreneurs who have spent <strong>four years</strong> networking with, partnering with, and growing local businesses. Now we put that network and drive to work <strong>designing, managing, and hosting</strong> websites for companies of every kind.</p>
+    <div class="hero-ctas rv d3">
+      <a href="#work" class="btn">View the work <span>→</span></a>
+      <a href="#contact" class="btn ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-art rv d2">
+    <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="coords tl">SYS.SLATE // v4.0</div>
+    <div class="coords br">STATUS: ONLINE<br>SIGNAL: ENCRYPTED</div>
+    <div class="bear" id="heroBear">
+      <img class="main" src="assets/bear.png" alt="Slate bear mark">
+      <img class="ghost gr" src="assets/bear.png" alt="">
+      <img class="ghost gc" src="assets/bear.png" alt="">
+      <div class="eye"></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span>Scroll</div>
+</section>
+
+<div class="marquee"><div class="track" id="mq"></div></div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="sec-head">
+    <div><div class="sec-num">[ 01 ] SERVICES</div><h2 class="scramble">What we run</h2></div>
+    <p class="rv">One team for the whole lifecycle of your site. We build it, we keep it sharp, and we keep it online.</p>
+  </div>
+  <div class="services">
+    <div class="svc rv">
+      <div class="idx">01 / DESIGN</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21l3-1 12-12-2-2L4 18l-1 3zM14 6l2 2"/></svg></div>
+      <h3>Design</h3>
+      <p>Custom websites built around your brand. No templates that look like everyone else's.</p>
+      <ul><li>Brand &amp; identity</li><li>UI / UX design</li><li>Responsive builds</li><li>Copy &amp; content</li></ul>
+    </div>
+    <div class="svc rv d1">
+      <div class="idx">02 / MANAGE</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+      <h3>Manage</h3>
+      <p>Updates, edits, and improvements handled for you, so your site never goes stale.</p>
+      <ul><li>Content updates</li><li>SEO &amp; analytics</li><li>Performance tuning</li><li>Ongoing support</li></ul>
+    </div>
+    <div class="svc rv d2">
+      <div class="idx">03 / HOST</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6"/><rect x="3" y="14" width="18" height="6"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+      <h3>Host</h3>
+      <p>Fast, secure hosting with domains, SSL, and backups all set up and watched by us.</p>
+      <ul><li>Domains &amp; DNS</li><li>SSL &amp; security</li><li>Backups</li><li>Uptime monitoring</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<!-- To show a real project: replace the <div class="mock">…</div> with <img src="assets/your-shot.jpg" alt="…">, then edit the title, tags and link. -->
+<section id="work">
+  <div class="sec-head">
+    <div><div class="sec-num">[ 02 ] PORTFOLIO</div><h2 class="scramble">Selected work</h2></div>
+    <p class="rv">A look at what we've built for the businesses we partner with.</p>
+  </div>
+  <div class="work-grid">
+    <a class="case wide rv" href="#">
+      <span class="badge">Case 01</span>
+      <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln a"></div><div class="ln h"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
+      <div class="meta"><div><h4>Client name</h4><div class="tags">Web design · Hosting</div></div><div class="arrow">→</div></div>
+    </a>
+    <a class="case narrow rv d1" href="#">
+      <span class="badge">Case 02</span>
+      <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln h"></div><div class="ln" style="width:90%"></div><div class="ln a"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
+      <div class="meta"><div><h4>Client name</h4><div class="tags">Rebrand · Site build</div></div><div class="arrow">→</div></div>
+    </a>
+    <a class="case narrow rv" href="#">
+      <span class="badge">Case 03</span>
+      <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln a"></div><div class="ln h" style="width:75%"></div><div class="ln" style="width:55%"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
+      <div class="meta"><div><h4>Client name</h4><div class="tags">E-commerce · Management</div></div><div class="arrow">→</div></div>
+    </a>
+    <a class="case wide rv d1" href="#">
+      <span class="badge">Case 04</span>
+      <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln h" style="width:45%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:70%"></div><div class="ln a"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
+      <div class="meta"><div><h4>Client name</h4><div class="tags">Landing page · SEO</div></div><div class="arrow">→</div></div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ PILLARS ============ -->
+<section id="pillars">
+  <div class="sec-head">
+    <div><div class="sec-num">[ 03 ] PILLARS</div><h2 class="scramble">What we stand on</h2></div>
+    <p class="rv">Four things we don't compromise on, for any client, at any size.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar rv"><span class="corner a"></span><span class="corner b"></span><div class="k">P.01</div><h3>Network</h3><p>Four years of real relationships with local businesses. When you work with us, you plug into that network.</p><div class="big">01</div></div>
+    <div class="pillar rv d1"><span class="corner a"></span><span class="corner b"></span><div class="k">P.02</div><h3>Intelligence</h3><p>We think before we build. Every layout, word, and line of code has a reason behind it.</p><div class="big">02</div></div>
+    <div class="pillar rv d2"><span class="corner a"></span><span class="corner b"></span><div class="k">P.03</div><h3>Ownership</h3><p>We're entrepreneurs first. We treat your business like it's ours, because we know what's on the line.</p><div class="big">03</div></div>
+    <div class="pillar rv d3"><span class="corner a"></span><span class="corner b"></span><div class="k">P.04</div><h3>Precision</h3><p>Elite means the details are right. Fast load times, clean code, and a site that looks sharp on every screen.</p><div class="big">04</div></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" style="background:var(--bg2)">
+  <div class="about">
+    <div class="rv">
+      <div class="sec-num" style="margin-bottom:26px">[ 04 ] WHO WE ARE</div>
+      <blockquote>Young, hungry, and already proven. We've spent four years <em>growing local businesses</em>. Now we build the websites that carry them.</blockquote>
+    </div>
+    <div class="stats rv d1">
+      <div class="stat"><div class="n" data-count="4">0<sup>+</sup></div><div class="l">Years in business</div></div>
+      <div class="stat"><div class="n">3<sup>×</sup></div><div class="l">Design · Manage · Host</div></div>
+      <div class="stat"><div class="n">24<sup>/7</sup></div><div class="l">Hosting watched</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">Team, start to finish</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="sec-head">
+    <div><div class="sec-num">[ 05 ] PROCESS</div><h2 class="scramble">How it runs</h2></div>
+  </div>
+  <div class="process">
+    <div class="step rv"><div class="dot">01</div><h4>Recon</h4><p>We learn your business, your customers, and what your site needs to do.</p></div>
+    <div class="step rv d1"><div class="dot">02</div><h4>Design</h4><p>We map the site and design every page until it feels like you.</p></div>
+    <div class="step rv d2"><div class="dot">03</div><h4>Build</h4><p>We code it fast, responsive, and search friendly, then test it on every device.</p></div>
+    <div class="step rv d3"><div class="dot">04</div><h4>Deploy</h4><p>We launch it on our hosting and keep it updated, secure, and online.</p></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="grid-bg" style="mask-image:radial-gradient(ellipse at center,#000 0%,transparent 65%)"></div>
+  <div class="sec-num rv">[ 06 ] CONTACT</div>
+  <h2 class="glitch live rv" data-text="Let's build." style="margin-top:20px">Let's build.</h2>
+  <p class="rv">Tell us about your business. We'll get back to you with a plan.</p>
+  <a href="mailto:hello@slatedigital.design" class="btn rv">Start a project <span>→</span></a>
+  <div class="term rv">
+    <div class="tb"><span>slate@terminal:~</span><span>● ● ●</span></div>
+    <div class="tx">
+      <div><span class="p">$</span> contact --email</div>
+      <div>&gt; <a href="mailto:hello@slatedigital.design">hello@slatedigital.design</a></div>
+      <div><span class="p">$</span> contact --phone</div>
+      <div>&gt; <a href="tel:+10000000000">(000) 000-0000</a></div>
+      <div><span class="p">$</span> <span class="caret"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="assets/wordmark.png" alt="Slate Digital Design">
+  <span>© <span id="yr"></span> Slate Digital Design</span>
+  <span>Design · Manage · Host</span>
+</footer>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- noise canvas ---------- */
+  const cv = document.getElementById('noise'), cx = cv.getContext('2d');
+  const W = 220, H = 140; cv.width = W; cv.height = H;
+  const img = cx.createImageData(W, H);
+  function noise(){
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4){ const v = Math.random()*255|0; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
+    cx.putImageData(img,0,0);
+  }
+  let nt = 0;
+  (function loop(t){ if (t - nt > 70){ noise(); nt = t; } requestAnimationFrame(loop); })(0);
+
+  /* ---------- intro ---------- */
+  const intro = document.getElementById('intro'), boot = document.getElementById('boot'),
+        stage = document.getElementById('stage'), bar = document.getElementById('introBar'),
+        tag = document.getElementById('introTag');
+  const lines = [
+    '> SLATE_OS v4.0.26 ............ <b>boot</b>',
+    '> mounting /network ............ <b>ok</b>',
+    '> loading pillars [4/4] ........ <b>ok</b>',
+    '> establishing secure link ..... <b>ok</b>',
+    '> decrypting identity ...........'
+  ];
+  let done = false, timers = [];
+  const T = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function finish(){
+    if (done) return; done = true;
+    timers.forEach(clearTimeout);
+    intro.classList.add('out');
+    document.body.classList.remove('locked');
+    setTimeout(() => { intro.remove(); startPage(); }, reduce ? 0 : 900);
+  }
+  intro.addEventListener('click', finish);
+  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); });
+
+  if (reduce){ finish(); }
+  else {
+    lines.forEach((l, i) => T(() => { boot.innerHTML += l + '\n'; }, 120 + i*170));
+    T(() => stage.classList.add('on'), 1000);
+    T(() => typeTag('ELITE  WEB  OPERATIONS'), 3500);
+    bar.animate([{width:'0%'},{width:'100%'}], {duration:5000, easing:'cubic-bezier(.6,0,.4,1)', fill:'forwards'});
+    T(finish, 5300);
+  }
+  function typeTag(s){
+    const chars = '!<>-_\\/[]{}=+*^?#01';
+    let f = 0;
+    const iv = setInterval(() => {
+      tag.textContent = s.split('').map((c,i) => i < f/2 ? c : (c===' '?' ':chars[Math.random()*chars.length|0])).join('');
+      if (++f > s.length*2) clearInterval(iv);
+    }, 28);
+    timers.push(iv);
+  }
+
+  /* ---------- page ---------- */
+  function startPage(){
+    // reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add('in'); if (e.target.classList.contains('scramble')) scramble(e.target); io.unobserve(e.target); }
+    }), {threshold:.15});
+    document.querySelectorAll('.rv,.scramble').forEach(el => io.observe(el));
+
+    // count up
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const to = +el.dataset.count, sup = el.querySelector('sup');
+      const o = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return; o.disconnect();
+        let n = 0; const iv = setInterval(() => { el.firstChild.nodeValue = ++n; if (n >= to) clearInterval(iv); }, 160);
+      }); o.observe(el);
+    });
+
+    // random hero bear glitch
+    const hb = document.getElementById('heroBear');
+    (function g(){
+      setTimeout(() => { hb.classList.add('glitching'); setTimeout(() => hb.classList.remove('glitching'), 90 + Math.random()*120); g(); }, 1800 + Math.random()*3200);
+    })();
+
+    // case hover glitch
+    document.querySelectorAll('.case').forEach(c => c.addEventListener('mouseenter', () => {
+      c.classList.remove('glitching'); void c.offsetWidth; c.classList.add('glitching');
+    }));
+  }
+
+  // text scramble decode
+  function scramble(el){
+    const final = el.textContent, chars = '#$%&*+<>/\\_01ABCDEFX';
+    let f = 0;
+    const iv = setInterval(() => {
+      el.textContent = final.split('').map((c,i) => c===' ' ? ' ' : (i < f/1.6 ? c : chars[Math.random()*chars.length|0])).join('');
+      if (++f > final.length*1.6) { el.textContent = final; clearInterval(iv); }
+    }, 32);
+  }
+
+  // marquee
+  const words = ['Web design','<b>✦</b>','Site management','<b>✦</b>','Hosting','<b>✦</b>','Brand identity','<b>✦</b>','SEO','<b>✦</b>','Local business growth','<b>✦</b>'];
+  const mq = document.getElementById('mq'); mq.innerHTML = words.concat(words).map(w => '<span>'+w+'</span>').join('');
+})();
+</script>
+</body>
+</html>
