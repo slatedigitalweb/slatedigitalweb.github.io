@@ -217,6 +217,14 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 .case.third{grid-column:span 4}
 .feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:48px;align-items:center;margin-bottom:48px;padding:40px;border:1px solid var(--line);background:var(--panel);position:relative}
 .feat::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:28px;border-top:2px solid var(--violet);border-left:2px solid var(--violet)}
+.proj-tabs{display:flex;gap:0;border:1px solid var(--line);border-bottom:0;width:max-content;max-width:100%;overflow-x:auto}
+.proj-tabs button{font:inherit;cursor:pointer;background:none;border:0;border-right:1px solid var(--line);color:var(--grey);padding:14px 22px;display:flex;gap:12px;align-items:baseline;white-space:nowrap;font-size:15px;transition:color .2s,background .2s}
+.proj-tabs button:last-child{border-right:0}
+.proj-tabs button span{font-family:var(--mono);font-size:11px;color:#55555e}
+.proj-tabs button:hover{color:var(--white)}
+.proj-tabs button.on{background:var(--panel);color:var(--white)}
+.proj-tabs button.on span{color:var(--violet2)}
+.feat.swap{animation:shotG .35s steps(3)}
 .badge-live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey2)}
 .badge-live i{width:8px;height:8px;border-radius:50%;background:#2bd576;box-shadow:0 0 10px #2bd576;animation:blink 1.6s steps(1) infinite}
 .feat h3{font-size:clamp(30px,3vw,44px);color:var(--white);text-transform:uppercase;line-height:1;margin:18px 0 8px}
@@ -444,32 +452,27 @@ footer img{height:28px;opacity:.7}
     <div><div class="sec-num">[ 02 ] PORTFOLIO</div><h2 class="scramble">Selected work</h2></div>
     <p class="rv">A look at what we've built for the businesses we partner with.</p>
   </div>
+  <div class="proj-tabs" id="projTabs" role="tablist" aria-label="Client projects"></div>
   <div class="feat rv">
     <div class="feat-info">
       <span class="badge-live"><i></i>Live client build</span>
-      <h3>Jordan Young Golf</h3>
-      <a class="feat-url" href="https://www.jordanyounggolf.com" target="_blank" rel="noopener">jordanyounggolf.com ↗</a>
-      <p>A full coaching platform for a PGA golf instructor. Players can learn about private, group and remote coaching, book lessons straight from the site, and upload swing videos to a remote review room for feedback.</p>
-      <ul class="feat-tags"><li>Lesson booking</li><li>Remote swing review room</li><li>Team training portal</li><li>Design &amp; hosting</li></ul>
-      <div class="feat-pages" role="tablist" aria-label="Pages to preview">
-        <button class="on" data-p="index.html">Home</button>
-        <button data-p="private.html">Private coaching</button>
-        <button data-p="group.html">Group coaching</button>
-        <button data-p="swing.html">Swing review room</button>
-        <button data-p="training.html">Team portal</button>
-      </div>
+      <h3 id="pName"></h3>
+      <a class="feat-url" id="pUrl" target="_blank" rel="noopener"></a>
+      <p id="pDesc"></p>
+      <ul class="feat-tags" id="pTags"></ul>
+      <div class="feat-pages" id="pPages" role="tablist" aria-label="Pages to preview"></div>
     </div>
     <div class="feat-stage">
       <div class="dev-toggle"><button class="on" data-d="desk">Desktop</button><button data-d="mob">Mobile</button></div>
       <div class="device desk" id="device">
-        <div class="chrome"><i></i><i></i><i></i><span class="addr" id="addr">jordanyounggolf.com</span></div>
+        <div class="chrome"><i></i><i></i><i></i><span class="addr" id="addr"></span></div>
         <div class="viewport" id="vp">
           <div class="scaler" id="scaler">
-            <iframe id="liveFrame" title="Jordan Young Golf live site" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <iframe id="liveFrame" title="Live client site" loading="lazy" referrerpolicy="no-referrer"></iframe>
           </div>
-          <button class="poster" id="poster" aria-label="Launch the live Jordan Young Golf site">
-            <img class="pd" src="assets/jyg-desktop.jpg" alt="Jordan Young Golf home page">
-            <img class="pm" src="assets/jyg-mobile.jpg" alt="Jordan Young Golf on a phone">
+          <button class="poster" id="poster" aria-label="Launch the live site">
+            <img class="pd" id="posterD" src="assets/jyg-desktop.jpg" alt="">
+            <img class="pm" id="posterM" src="assets/jyg-mobile.jpg" alt="">
             <span class="play"><b>▶</b>Explore the live site</span>
           </button>
         </div>
@@ -666,34 +669,61 @@ footer img{height:28px;opacity:.7}
 
   /* ---------- featured live preview ---------- */
   {
-    const SITE = 'https://jordanyounggolf.com/';
-    const dev = document.getElementById('device'), vp = document.getElementById('vp'),
-          sc = document.getElementById('scaler'), fr = document.getElementById('liveFrame'),
-          poster = document.getElementById('poster'), addr = document.getElementById('addr');
+    // Client projects. url: what the frame loads. show: the address shown to visitors.
+    const PROJECTS = [
+      { name:'Jordan Young Golf', url:'https://jordanyounggolf.com/', show:'jordanyounggolf.com', link:'https://www.jordanyounggolf.com',
+        shot:'jyg', desc:'A full coaching platform for a PGA golf instructor. Players can learn about private, group and remote coaching, book lessons straight from the site, and upload swing videos to a remote review room for feedback.',
+        tags:['Lesson booking','Remote swing review room','Team training portal','Design & hosting'],
+        pages:[['Home','index.html'],['Private coaching','private.html'],['Group coaching','group.html'],['Swing review room','swing.html'],['Team portal','training.html']] },
+      { name:'My Cleaning & Lighting', url:'/mycleaning-lighting-website/', show:'mycleaningandlighting.com', link:'/mycleaning-lighting-website/',
+        shot:'mcl', desc:'A site for a permanent LED and landscape lighting company in Downriver and Metro Detroit. It opens with a cinematic lights-on intro, lets homeowners tap through every light and seasonal look, and has a quote designer where they upload a photo of their home and draw exactly where they want lights.',
+        tags:['Lights-on intro animation','Interactive product explorer','Photo quote designer','Design & hosting'],
+        pages:[['Home',''],['What we install','#services'],['Seasonal looks','#scenes'],['Recent installs','#work'],['Quote designer','#quote'],['About the crew','about/']] }
+    ];
+    const $ = id => document.getElementById(id);
+    const dev = $('device'), vp = $('vp'), sc = $('scaler'), fr = $('liveFrame'), poster = $('poster'), addr = $('addr'), feat = document.querySelector('.feat');
     const sizes = { desk:[1440,900], mob:[390,844] };
-    let mode = 'desk', page = 'index.html', live = false;
+    let mode = 'desk', proj = PROJECTS[0], page = '', live = false;
     function fit(){
       const [w,h] = sizes[mode], k = vp.clientWidth / w;
       fr.style.width = w+'px'; fr.style.height = h+'px';
       sc.style.transform = 'scale('+k+')'; vp.style.height = (h*k)+'px';
     }
     function go(){
-      addr.textContent = 'jordanyounggolf.com' + (page === 'index.html' ? '' : '/' + page);
-      if (live) fr.src = SITE + page;
+      const tail = page.replace(/^index\.html$/,'');
+      addr.textContent = proj.show + (tail ? (tail[0]==='#' ? '/' : '/') + tail : '');
+      if (live) fr.src = proj.url + page;
     }
-    poster.addEventListener('click', () => { live = true; go(); poster.classList.add('gone'); });
-    document.querySelectorAll('.feat-pages button').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('.feat-pages button').forEach(x => x.classList.toggle('on', x === b));
-      page = b.dataset.p;
-      if (!live){ live = true; poster.classList.add('gone'); }
+    function launch(){ if (!live){ live = true; poster.classList.add('gone'); } go(); }
+    function setPage(btn){
+      $('pPages').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn));
+      page = btn.dataset.p; launch();
+    }
+    function load(i){
+      proj = PROJECTS[i]; page = proj.pages[0][1]; live = false;
+      fr.removeAttribute('src'); poster.classList.remove('gone');
+      $('posterD').src = 'assets/'+proj.shot+'-desktop.jpg'; $('posterD').alt = proj.name+' home page';
+      $('posterM').src = 'assets/'+proj.shot+'-mobile.jpg'; $('posterM').alt = proj.name+' on a phone';
+      $('pName').textContent = proj.name;
+      $('pUrl').textContent = proj.show + ' ↗'; $('pUrl').href = proj.link;
+      $('pDesc').textContent = proj.desc;
+      $('pTags').innerHTML = proj.tags.map(t => '<li>'+t.replace(/&/g,'&amp;')+'</li>').join('');
+      $('pPages').innerHTML = proj.pages.map((pg,j) => '<button data-p="'+pg[1]+'"'+(j?'':' class="on"')+'>'+pg[0].replace(/&/g,'&amp;')+'</button>').join('');
+      $('pPages').querySelectorAll('button').forEach(b => b.addEventListener('click', () => setPage(b)));
+      $('projTabs').querySelectorAll('button').forEach((b,j) => b.classList.toggle('on', j === i));
+      feat.classList.remove('swap'); void feat.offsetWidth; feat.classList.add('swap');
       go();
-    }));
+    }
+    $('projTabs').innerHTML = PROJECTS.map((pr,i) => '<button><span>'+String(i+1).padStart(2,'0')+'</span>'+pr.name.replace(/&/g,'&amp;')+'</button>').join('');
+    $('projTabs').querySelectorAll('button').forEach((b,i) => b.addEventListener('click', () => load(i)));
+    poster.addEventListener('click', launch);
     document.querySelectorAll('.dev-toggle button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.dev-toggle button').forEach(x => x.classList.toggle('on', x === b));
       mode = b.dataset.d; dev.className = 'device ' + mode;
       setTimeout(fit, 520); fit();
     }));
     const featRO = new ResizeObserver(fit); featRO.observe(vp);
+    load(0);
     if (innerWidth < 700) document.querySelector('.dev-toggle button[data-d=mob]').click();
     fit();
   }
