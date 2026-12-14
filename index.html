@@ -212,6 +212,53 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 .case:hover .arrow{background:var(--white);color:#000;transform:rotate(-45deg)}
 .case .badge{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.2em;padding:5px 9px;background:rgba(0,0,0,.6);border:1px solid #2a2a31;color:var(--grey2);text-transform:uppercase}
 
+
+/* ---------- FEATURED LIVE CASE ---------- */
+.case.third{grid-column:span 4}
+.feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:48px;align-items:center;margin-bottom:48px;padding:40px;border:1px solid var(--line);background:var(--panel);position:relative}
+.feat::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:28px;border-top:2px solid var(--violet);border-left:2px solid var(--violet)}
+.badge-live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey2)}
+.badge-live i{width:8px;height:8px;border-radius:50%;background:#2bd576;box-shadow:0 0 10px #2bd576;animation:blink 1.6s steps(1) infinite}
+.feat h3{font-size:clamp(30px,3vw,44px);color:var(--white);text-transform:uppercase;line-height:1;margin:18px 0 8px}
+.feat-url{font-family:var(--mono);font-size:13px;color:var(--violet2)}
+.feat-url:hover{color:var(--white)}
+.feat p{color:var(--grey);line-height:1.65;margin:20px 0}
+.feat-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.feat-tags li{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--grey2);border:1px solid var(--line2);padding:6px 10px}
+.feat-pages{display:flex;flex-direction:column;margin-top:28px;border-top:1px solid var(--line)}
+.feat-pages button,.dev-toggle button{font:inherit;cursor:pointer;background:none;border:0;color:var(--grey)}
+.feat-pages button{text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;transition:color .2s,padding .2s}
+.feat-pages button::after{content:"→";opacity:0;transition:opacity .2s}
+.feat-pages button:hover,.feat-pages button.on{color:var(--white);padding-left:8px}
+.feat-pages button.on::after,.feat-pages button:hover::after{opacity:1;color:var(--violet2)}
+.feat-stage{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.dev-toggle{display:flex;border:1px solid var(--line2);align-self:flex-end}
+.dev-toggle button{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px}
+.dev-toggle button.on{background:var(--white);color:#000}
+.device{width:100%;background:#0c0c0f;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #000;transition:max-width .5s cubic-bezier(.7,0,.3,1),border-radius .5s}
+.device.mob{max-width:340px;border-radius:36px;padding:12px;border-color:#333}
+.device .chrome{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line)}
+.device .chrome i{width:9px;height:9px;border-radius:50%;background:#2a2a30}
+.device .addr{flex:1;margin-left:12px;height:22px;background:#151519;border:1px solid #222;display:flex;align-items:center;padding:0 10px;font-family:var(--mono);font-size:11px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.device .addr::before{content:"🔒";font-size:9px;margin-right:6px;filter:grayscale(1)}
+.device.mob .chrome{display:none}
+.viewport{position:relative;overflow:hidden;background:#000}
+.device.mob .viewport{border-radius:26px}
+.scaler{position:absolute;top:0;left:0;transform-origin:0 0}
+.scaler iframe{border:0;display:block;background:#fff}
+.poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000;display:block;width:100%}
+.poster img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:grayscale(.5) brightness(.55);transition:filter .5s,transform .8s}
+.poster .pm{display:none}
+.device.mob .poster .pd{display:none}.device.mob .poster .pm{display:block}
+.poster:hover img{filter:grayscale(0) brightness(.7);transform:scale(1.02)}
+.poster .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;padding:16px 22px;background:rgba(5,5,6,.85);border:1px solid var(--line2);font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--white);white-space:nowrap}
+.poster .play b{width:34px;height:34px;display:grid;place-items:center;background:var(--violet);color:#fff;font-size:12px}
+.poster:hover .play{border-color:var(--violet)}
+.poster.gone{opacity:0;pointer-events:none;transition:opacity .4s}
+@media (max-width:600px){.poster .play{font-size:10px;letter-spacing:.1em;padding:12px 14px;white-space:normal;width:max-content;max-width:86%}.poster .play b{flex:none;width:28px;height:28px}}
+.feat-note{font-family:var(--mono);font-size:11px;color:#5a5a63;letter-spacing:.08em;text-align:center}
+@media (max-width:960px){.feat{grid-template-columns:1fr;padding:24px}.case.third{grid-column:span 12}.dev-toggle{align-self:center}}
+
 /* ---------- PILLARS ---------- */
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .pillar{position:relative;padding:34px 28px 38px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),transparent);min-height:330px;display:flex;flex-direction:column;overflow:hidden}
@@ -391,29 +438,58 @@ footer img{height:28px;opacity:.7}
 </section>
 
 <!-- ============ WORK ============ -->
-<!-- To show a real project: replace the <div class="mock">…</div> with <img src="assets/your-shot.jpg" alt="…">, then edit the title, tags and link. -->
+<!-- Placeholder cards below: replace the <div class="mock">…</div> with <img src="assets/your-shot.jpg" alt="…">, then edit the title, tags and link. -->
 <section id="work">
   <div class="sec-head">
     <div><div class="sec-num">[ 02 ] PORTFOLIO</div><h2 class="scramble">Selected work</h2></div>
     <p class="rv">A look at what we've built for the businesses we partner with.</p>
   </div>
+  <div class="feat rv">
+    <div class="feat-info">
+      <span class="badge-live"><i></i>Live client build</span>
+      <h3>Jordan Young Golf</h3>
+      <a class="feat-url" href="https://www.jordanyounggolf.com" target="_blank" rel="noopener">jordanyounggolf.com ↗</a>
+      <p>A full coaching platform for a PGA golf instructor. Players can learn about private, group and remote coaching, book lessons straight from the site, and upload swing videos to a remote review room for feedback.</p>
+      <ul class="feat-tags"><li>Lesson booking</li><li>Remote swing review room</li><li>Team training portal</li><li>Design &amp; hosting</li></ul>
+      <div class="feat-pages" role="tablist" aria-label="Pages to preview">
+        <button class="on" data-p="index.html">Home</button>
+        <button data-p="private.html">Private coaching</button>
+        <button data-p="group.html">Group coaching</button>
+        <button data-p="swing.html">Swing review room</button>
+        <button data-p="training.html">Team portal</button>
+      </div>
+    </div>
+    <div class="feat-stage">
+      <div class="dev-toggle"><button class="on" data-d="desk">Desktop</button><button data-d="mob">Mobile</button></div>
+      <div class="device desk" id="device">
+        <div class="chrome"><i></i><i></i><i></i><span class="addr" id="addr">jordanyounggolf.com</span></div>
+        <div class="viewport" id="vp">
+          <div class="scaler" id="scaler">
+            <iframe id="liveFrame" title="Jordan Young Golf live site" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          </div>
+          <button class="poster" id="poster" aria-label="Launch the live Jordan Young Golf site">
+            <img class="pd" src="assets/jyg-desktop.jpg" alt="Jordan Young Golf home page">
+            <img class="pm" src="assets/jyg-mobile.jpg" alt="Jordan Young Golf on a phone">
+            <span class="play"><b>▶</b>Explore the live site</span>
+          </button>
+        </div>
+      </div>
+      <div class="feat-note">This is the real site running live. Scroll, click and explore it right here.</div>
+    </div>
+  </div>
+
   <div class="work-grid">
-    <a class="case wide rv" href="#">
-      <span class="badge">Case 01</span>
-      <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln a"></div><div class="ln h"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
-      <div class="meta"><div><h4>Client name</h4><div class="tags">Web design · Hosting</div></div><div class="arrow">→</div></div>
-    </a>
-    <a class="case narrow rv d1" href="#">
+    <a class="case third rv" href="#">
       <span class="badge">Case 02</span>
       <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln h"></div><div class="ln" style="width:90%"></div><div class="ln a"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
       <div class="meta"><div><h4>Client name</h4><div class="tags">Rebrand · Site build</div></div><div class="arrow">→</div></div>
     </a>
-    <a class="case narrow rv" href="#">
+    <a class="case third rv d1" href="#">
       <span class="badge">Case 03</span>
       <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln a"></div><div class="ln h" style="width:75%"></div><div class="ln" style="width:55%"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
       <div class="meta"><div><h4>Client name</h4><div class="tags">E-commerce · Management</div></div><div class="arrow">→</div></div>
     </a>
-    <a class="case wide rv d1" href="#">
+    <a class="case third rv d2" href="#">
       <span class="badge">Case 04</span>
       <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln h" style="width:45%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:70%"></div><div class="ln a"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
       <div class="meta"><div><h4>Client name</h4><div class="tags">Landing page · SEO</div></div><div class="arrow">→</div></div>
@@ -585,6 +661,41 @@ footer img{height:28px;opacity:.7}
       el.textContent = final.split('').map((c,i) => c===' ' ? ' ' : (i < f/1.6 ? c : chars[Math.random()*chars.length|0])).join('');
       if (++f > final.length*1.6) { el.textContent = final; clearInterval(iv); }
     }, 32);
+  }
+
+
+  /* ---------- featured live preview ---------- */
+  {
+    const SITE = 'https://jordanyounggolf.com/';
+    const dev = document.getElementById('device'), vp = document.getElementById('vp'),
+          sc = document.getElementById('scaler'), fr = document.getElementById('liveFrame'),
+          poster = document.getElementById('poster'), addr = document.getElementById('addr');
+    const sizes = { desk:[1440,900], mob:[390,844] };
+    let mode = 'desk', page = 'index.html', live = false;
+    function fit(){
+      const [w,h] = sizes[mode], k = vp.clientWidth / w;
+      fr.style.width = w+'px'; fr.style.height = h+'px';
+      sc.style.transform = 'scale('+k+')'; vp.style.height = (h*k)+'px';
+    }
+    function go(){
+      addr.textContent = 'jordanyounggolf.com' + (page === 'index.html' ? '' : '/' + page);
+      if (live) fr.src = SITE + page;
+    }
+    poster.addEventListener('click', () => { live = true; go(); poster.classList.add('gone'); });
+    document.querySelectorAll('.feat-pages button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.feat-pages button').forEach(x => x.classList.toggle('on', x === b));
+      page = b.dataset.p;
+      if (!live){ live = true; poster.classList.add('gone'); }
+      go();
+    }));
+    document.querySelectorAll('.dev-toggle button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.dev-toggle button').forEach(x => x.classList.toggle('on', x === b));
+      mode = b.dataset.d; dev.className = 'device ' + mode;
+      setTimeout(fit, 520); fit();
+    }));
+    const featRO = new ResizeObserver(fit); featRO.observe(vp);
+    if (innerWidth < 700) document.querySelector('.dev-toggle button[data-d=mob]').click();
+    fit();
   }
 
   // marquee
