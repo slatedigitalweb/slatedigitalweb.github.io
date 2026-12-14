@@ -25,9 +25,9 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--violet);color:#fff}
 
 /* ---------- global FX layers ---------- */
-#noise{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90;opacity:.028;mix-blend-mode:screen}
+#noise{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90;opacity:.012;mix-blend-mode:screen;image-rendering:pixelated}
 .scan{position:fixed;inset:0;pointer-events:none;z-index:91;
-  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
 .scan::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;
   background:linear-gradient(to bottom,transparent,rgba(139,77,255,.05),transparent);animation:sweep 7s linear infinite}
 @keyframes sweep{to{top:100%}}
@@ -497,7 +497,7 @@ footer img{height:28px;opacity:.7}
 
   /* ---------- noise canvas ---------- */
   const cv = document.getElementById('noise'), cx = cv.getContext('2d');
-  const W = 220, H = 140; cv.width = W; cv.height = H;
+  const W = 640, H = 400; cv.width = W; cv.height = H;
   const img = cx.createImageData(W, H);
   function noise(){
     const d = img.data;
@@ -505,7 +505,7 @@ footer img{height:28px;opacity:.7}
     cx.putImageData(img,0,0);
   }
   let nt = 0;
-  (function loop(t){ if (t - nt > 70){ noise(); nt = t; } requestAnimationFrame(loop); })(0);
+  (function loop(t){ if (t - nt > 90){ noise(); nt = t; } requestAnimationFrame(loop); })(0);
 
   /* ---------- intro ---------- */
   const intro = document.getElementById('intro'), boot = document.getElementById('boot'),
