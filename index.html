@@ -641,7 +641,7 @@ footer img{height:28px;opacity:.7}
   intro.addEventListener('click', finish);
   addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); });
 
-  if (reduce){ finish(); }
+  if (reduce || /[?&]sent=1/.test(location.search)){ finish(); }
   else {
     lines.forEach((l, i) => T(() => { boot.innerHTML += l + '\n'; }, 120 + i*170));
     T(() => stage.classList.add('on'), 1000);
@@ -768,6 +768,7 @@ footer img{height:28px;opacity:.7}
   /* ---------- contact form (FormSubmit -> slatedigitalweb@gmail.com) ---------- */
   {
     const f = document.getElementById('cform'), st = document.getElementById('fstat'), btn = document.getElementById('f-send');
+    const MAIL_AJAX = 'https://formsubmit.co/ajax/slatedigitalweb@gmail.com', MAIL_PLAIN = 'https://formsubmit.co/slatedigitalweb@gmail.com';
     const req = ['f-name','f-email','f-msg'].map(id => document.getElementById(id));
     f.addEventListener('submit', async e => {
       e.preventDefault();
@@ -780,16 +781,30 @@ footer img{height:28px;opacity:.7}
       d._subject = 'New project request from ' + d.name + (d.business ? ' (' + d.business + ')' : '');
       d._replyto = d.email; d._template = 'table'; d._captcha = 'false';
       btn.disabled = true; st.className = 'fstat'; st.textContent = '> transmitting...';
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
       try {
-        const r = await fetch('https://formsubmit.co/ajax/slatedigitalweb@gmail.com', { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(d) });
+        const fd = new FormData(); Object.entries(d).forEach(([k,v]) => fd.append(k, v));
+        const r = await fetch(MAIL_AJAX, { method:'POST', headers:{'Accept':'application/json'}, body: fd, signal: ctl.signal });
         const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || 'send failed');
-        f.reset(); st.className = 'fstat ok'; st.textContent = '> message received. We will get back to you soon.';
+        if (j.success === true || j.success === 'true'){
+          f.reset(); st.className = 'fstat ok'; st.textContent = '> message received. We will get back to you soon.'; btn.disabled = false;
+        } else throw new Error(j.message || 'send failed');
       } catch (err) {
-        st.className = 'fstat err';
-        st.innerHTML = 'Something went wrong sending that. Please email us at <a href="mailto:slatedigitalweb@gmail.com">slatedigitalweb@gmail.com</a> or call <a href="tel:+12485210616">(248) 521-0616</a>.';
-      } finally { btn.disabled = false; }
+        // Slow or refused: send it the classic way instead, which also handles first-time activation.
+        st.textContent = '> rerouting...'; postClassic(d);
+      } finally { clearTimeout(timer); }
     });
+    function postClassic(d){
+      const pf = document.createElement('form'); pf.method = 'POST'; pf.action = MAIL_PLAIN; pf.style.display = 'none';
+      Object.entries(Object.assign({}, d, { _next: location.origin + location.pathname + '?sent=1#contact' })).forEach(([k,v]) => {
+        const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; pf.appendChild(i);
+      });
+      document.body.appendChild(pf); pf.submit();
+    }
+    if (/[?&]sent=1/.test(location.search)){
+      st.className = 'fstat ok'; st.textContent = '> message received. We will get back to you soon.';
+      history.replaceState(null, '', location.pathname + '#contact');
+    }
   }
 
   // marquee
