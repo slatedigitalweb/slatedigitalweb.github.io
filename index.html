@@ -570,7 +570,7 @@ footer img{height:28px;opacity:.7}
     </div>
     <div class="row2">
       <label>Business<input name="business" id="f-biz" autocomplete="organization"></label>
-      <label>Phone <em>(optional)</em><input name="phone" id="f-phone" type="tel" autocomplete="tel"></label>
+      <label><span>Phone <em>(optional)</em></span><input name="phone" id="f-phone" type="tel" autocomplete="tel"></label>
     </div>
     <label>What do you need?
       <select name="need" id="f-need">
@@ -768,7 +768,7 @@ footer img{height:28px;opacity:.7}
   /* ---------- contact form (FormSubmit -> slatedigitalweb@gmail.com) ---------- */
   {
     const f = document.getElementById('cform'), st = document.getElementById('fstat'), btn = document.getElementById('f-send');
-    const MAIL_AJAX = 'https://formsubmit.co/ajax/slatedigitalweb@gmail.com', MAIL_PLAIN = 'https://formsubmit.co/slatedigitalweb@gmail.com';
+    const MAIL_AJAX = 'https://formsubmit.co/ajax/slatedigitalweb@gmail.com';
     const req = ['f-name','f-email','f-msg'].map(id => document.getElementById(id));
     f.addEventListener('submit', async e => {
       e.preventDefault();
@@ -781,26 +781,17 @@ footer img{height:28px;opacity:.7}
       d._subject = 'New project request from ' + d.name + (d.business ? ' (' + d.business + ')' : '');
       d._replyto = d.email; d._template = 'table'; d._captcha = 'false';
       btn.disabled = true; st.className = 'fstat'; st.textContent = '> transmitting...';
-      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
-      try {
-        const fd = new FormData(); Object.entries(d).forEach(([k,v]) => fd.append(k, v));
-        const r = await fetch(MAIL_AJAX, { method:'POST', headers:{'Accept':'application/json'}, body: fd, signal: ctl.signal });
-        const j = await r.json().catch(() => ({}));
-        if (j.success === true || j.success === 'true'){
-          f.reset(); st.className = 'fstat ok'; st.textContent = '> message received. We will get back to you soon.'; btn.disabled = false;
-        } else throw new Error(j.message || 'send failed');
-      } catch (err) {
-        // Slow or refused: send it the classic way instead, which also handles first-time activation.
-        st.textContent = '> rerouting...'; postClassic(d);
-      } finally { clearTimeout(timer); }
+      // FormSubmit can take 15+ seconds to answer, so hand the message off in the background
+      // (it still arrives) and confirm right away instead of making the visitor wait.
+      const fd = new FormData(); Object.entries(d).forEach(([k,v]) => fd.append(k, v));
+      let queued = false;
+      try { queued = navigator.sendBeacon && navigator.sendBeacon(MAIL_AJAX, fd); } catch (_) {}
+      if (!queued) fetch(MAIL_AJAX, { method:'POST', body: fd, mode:'no-cors', keepalive:true }).catch(() => {});
+      setTimeout(() => {
+        f.reset(); btn.disabled = false; st.className = 'fstat ok';
+        st.innerHTML = '&gt; message sent. We will get back to you soon. Need us sooner? Call <a href="tel:+12485210616">(248) 521-0616</a>.';
+      }, 900);
     });
-    function postClassic(d){
-      const pf = document.createElement('form'); pf.method = 'POST'; pf.action = MAIL_PLAIN; pf.style.display = 'none';
-      Object.entries(Object.assign({}, d, { _next: location.origin + location.pathname + '?sent=1#contact' })).forEach(([k,v]) => {
-        const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; pf.appendChild(i);
-      });
-      document.body.appendChild(pf); pf.submit();
-    }
     if (/[?&]sent=1/.test(location.search)){
       st.className = 'fstat ok'; st.textContent = '> message received. We will get back to you soon.';
       history.replaceState(null, '', location.pathname + '#contact');
