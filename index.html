@@ -465,7 +465,7 @@ footer img{height:28px;opacity:.7}
 </section>
 
 <!-- ============ WORK ============ -->
-<!-- Placeholder cards below: replace the <div class="mock">…</div> with <img src="assets/your-shot.jpg" alt="…">, then edit the title, tags and link. -->
+<!-- To add a card below: copy an <a class="case"> block, save a 1440x900 screenshot in assets/, then edit the badge, image, title, tags and link. -->
 <section id="work">
   <div class="sec-head">
     <div><div class="sec-num">[ 02 ] PORTFOLIO</div><h2 class="scramble">Selected work</h2></div>
@@ -501,20 +501,15 @@ footer img{height:28px;opacity:.7}
   </div>
 
   <div class="work-grid">
-    <a class="case third rv" href="#">
+    <a class="case rv" href="https://mycleaningandlighting.com/" target="_blank" rel="noopener">
       <span class="badge">Case 02</span>
-      <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln h"></div><div class="ln" style="width:90%"></div><div class="ln a"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
-      <div class="meta"><div><h4>Client name</h4><div class="tags">Rebrand · Site build</div></div><div class="arrow">→</div></div>
+      <div class="shot"><img src="assets/mcl-home.jpg" alt="My Cleaning &amp; Lighting home page" width="1440" height="900" loading="lazy"><div class="scan-hover"></div></div>
+      <div class="meta"><div><h4>My Cleaning &amp; Lighting</h4><div class="tags">Permanent lighting · Quote designer</div></div><div class="arrow">→</div></div>
     </a>
-    <a class="case third rv d1" href="#">
+    <a class="case rv d1" href="/Website/" target="_blank" rel="noopener">
       <span class="badge">Case 03</span>
-      <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln a"></div><div class="ln h" style="width:75%"></div><div class="ln" style="width:55%"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
-      <div class="meta"><div><h4>Client name</h4><div class="tags">E-commerce · Management</div></div><div class="arrow">→</div></div>
-    </a>
-    <a class="case third rv d2" href="#">
-      <span class="badge">Case 04</span>
-      <div class="shot"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="ln h" style="width:45%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:70%"></div><div class="ln a"></div><div class="blk"><span></span><span></span><span></span></div></div></div><div class="scan-hover"></div></div>
-      <div class="meta"><div><h4>Client name</h4><div class="tags">Landing page · SEO</div></div><div class="arrow">→</div></div>
+      <div class="shot"><img src="assets/marlows-desktop.jpg" alt="Marlow's Chill &amp; Grill home page" width="1440" height="900" loading="lazy"><div class="scan-hover"></div></div>
+      <div class="meta"><div><h4>Marlow's Chill &amp; Grill</h4><div class="tags">Sports bar · Menu &amp; events</div></div><div class="arrow">→</div></div>
     </a>
   </div>
 </section>
@@ -715,7 +710,11 @@ footer img{height:28px;opacity:.7}
       { name:'My Cleaning & Lighting', url:'/mycleaning-lighting-website/', show:'mycleaningandlighting.com', link:'/mycleaning-lighting-website/',
         shot:'mcl', desc:'A site for a permanent LED and landscape lighting company in Downriver and Metro Detroit. It opens with a cinematic lights-on intro, lets homeowners tap through every light and seasonal look, and has a quote designer where they upload a photo of their home and draw exactly where they want lights.',
         tags:['Lights-on intro animation','Interactive product explorer','Photo quote designer','Design & hosting'],
-        pages:[['Home',''],['What we install','#services'],['Seasonal looks','#scenes'],['Recent installs','#work'],['Quote designer','#quote'],['About the crew','about/']] }
+        pages:[['Home',''],['What we install','#services'],['Seasonal looks','#scenes'],['Recent installs','#work'],['Quote designer','#quote'],['About the crew','about/']] },
+      { name:"Marlow's Chill & Grill", url:'/Website/', show:'slatedigitaldesign.com/Website', link:'/Website/',
+        shot:'marlows', desc:'A site for a neighborhood sports bar and grill in Flat Rock, Michigan. It puts the game-day atmosphere up front, then takes guests through the menu, photo highlights and private parties, with hours, directions and a tap-to-call number at the end.',
+        tags:['Food & drink menu','Photo highlights','Party & event info','Hours & directions'],
+        pages:[['Home',''],['The menu','#menu'],['Highlights','#photos'],['Book a party','#parties'],['Find us','#visit']] }
     ];
     const $ = id => document.getElementById(id);
     const dev = $('device'), vp = $('vp'), sc = $('scaler'), fr = $('liveFrame'), poster = $('poster'), addr = $('addr'), feat = document.querySelector('.feat');
