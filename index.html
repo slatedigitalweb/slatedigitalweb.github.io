@@ -5,8 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Slate Digital Design</title>
 <meta name="claude:search" content="A dark portfolio website for a web design studio that opens with a glitching bear logo intro. Visitors scroll through services, selected work, company pillars, process and contact details. Black and grey with scanlines, noise, RGB-split glitch effects and violet accents, like a cyberpunk agency site.">
-<meta name="description" content="Slate Digital Design. We design, manage, and host websites for businesses of every kind.">
-<link rel="icon" href="assets/bear.png">
+<meta name="description" content="Slate Digital Design builds, manages and hosts custom websites for businesses across Southeast Michigan. One local team from first design to launch and beyond.">
+<link rel="canonical" href="https://slatedigitaldesign.com/">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slate Digital Design">
+<meta property="og:title" content="Slate Digital Design | Websites designed, managed and hosted">
+<meta property="og:description" content="Custom websites for businesses across Southeast Michigan, built and run by one local team.">
+<meta property="og:url" content="https://slatedigitaldesign.com/">
+<meta property="og:image" content="https://slatedigitaldesign.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slatedigitaldesign.com/assets/og-image.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/bear.webp" type="image/webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Slate Digital Design","url":"https://slatedigitaldesign.com/","logo":"https://slatedigitaldesign.com/assets/og-image.jpg","image":"https://slatedigitaldesign.com/assets/og-image.jpg","description":"Website design, management and hosting for local businesses.","telephone":"+1-248-521-0616","email":"slatedigitalweb@gmail.com","areaServed":{"@type":"AdministrativeArea","name":"Southeast Michigan"},"address":{"@type":"PostalAddress","addressLocality":"Sterling Heights","addressRegion":"MI","addressCountry":"US"},"serviceType":["Web design","Website management","Website hosting"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,7 +32,7 @@
   --mono:'JetBrains Mono',ui-monospace,monospace; --disp:'Chakra Petch',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--bg);color:var(--grey2);font-family:var(--disp);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
 a{color:inherit;text-decoration:none}
@@ -35,7 +49,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- INTRO ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;cursor:pointer}
-#intro.out{animation:introOut .9s cubic-bezier(.7,0,.3,1) forwards}
+#intro.out{animation:introOut .6s cubic-bezier(.7,0,.3,1) forwards}
 @keyframes introOut{
   0%{clip-path:inset(0 0 0 0)}
   30%{clip-path:inset(48% 0 48% 0);filter:brightness(3)}
@@ -51,13 +65,13 @@ a{color:inherit;text-decoration:none}
 .glitch-img .r,.glitch-img .c{mix-blend-mode:screen;opacity:.0}
 .glitch-img .r{filter:drop-shadow(0 0 0 var(--red)) sepia(1) saturate(20) hue-rotate(-50deg)}
 .glitch-img .c{filter:sepia(1) saturate(20) hue-rotate(140deg)}
-.on .glitch-img .base{animation:bearIn 2.4s steps(1) forwards}
-.on .glitch-img .r{animation:chanR 2.4s steps(1) forwards}
-.on .glitch-img .c{animation:chanC 2.4s steps(1) forwards}
+.on .glitch-img .base{animation:bearIn 1.6s steps(1) forwards}
+.on .glitch-img .r{animation:chanR 1.6s steps(1) forwards}
+.on .glitch-img .c{animation:chanC 1.6s steps(1) forwards}
 .glitch-img .s{opacity:0}
-.on .glitch-img .s1{animation:slice1 2.4s steps(1) forwards}
-.on .glitch-img .s2{animation:slice2 2.4s steps(1) forwards}
-.on .glitch-img .s3{animation:slice3 2.4s steps(1) forwards}
+.on .glitch-img .s1{animation:slice1 1.6s steps(1) forwards}
+.on .glitch-img .s2{animation:slice2 1.6s steps(1) forwards}
+.on .glitch-img .s3{animation:slice3 1.6s steps(1) forwards}
 @keyframes bearIn{
   0%{opacity:0}5%{opacity:1;transform:translate(-14px,0) skewX(20deg)}8%{opacity:0}
   14%{opacity:1;transform:translate(8px,0)}17%{opacity:.2}21%{opacity:1;transform:translate(0) scaleY(1.06)}
@@ -75,14 +89,14 @@ a{color:inherit;text-decoration:none}
   18%{opacity:0}56%{opacity:1;clip-path:inset(66% 0 26% 0);transform:translateX(30px)}59%{opacity:0}77%{opacity:1;clip-path:inset(44% 0 50% 0);transform:translateX(-20px)}80%,100%{opacity:0}}
 @keyframes slice3{0%,11%{opacity:0}12%{opacity:1;clip-path:inset(5% 0 88% 0);transform:translateX(60px)}16%{clip-path:inset(85% 0 5% 0);transform:translateX(-24px)}20%,100%{opacity:0}}
 .eye-flash{position:absolute;left:62%;top:39%;width:12%;height:6%;border-radius:50%;background:var(--violet);filter:blur(14px);opacity:0}
-.on .eye-flash{animation:eye 3.4s ease-out forwards}
+.on .eye-flash{animation:eye 2.2s ease-out forwards}
 @keyframes eye{0%,62%{opacity:0}68%{opacity:1}100%{opacity:.55}}
 
 .glitch-word{position:relative;width:min(70vw,420px);aspect-ratio:900/330;opacity:0}
 .glitch-word img{position:absolute;inset:0;width:100%;height:100%}
-.on .glitch-word{animation:wordIn .01s 1.25s forwards}
-.on .glitch-word .base{animation:wordJit 1.6s 1.25s steps(1) forwards}
-.on .glitch-word .s{animation:wordSlice 1.6s 1.25s steps(1) forwards}
+.on .glitch-word{animation:wordIn .01s .7s forwards}
+.on .glitch-word .base{animation:wordJit 1.1s .7s steps(1) forwards}
+.on .glitch-word .s{animation:wordSlice 1.1s .7s steps(1) forwards}
 .glitch-word .s{opacity:0;mix-blend-mode:screen;filter:sepia(1) saturate(20) hue-rotate(140deg)}
 @keyframes wordIn{to{opacity:1}}
 @keyframes wordJit{0%{opacity:0}6%{opacity:1;transform:translateX(-20px) skewX(30deg)}10%{opacity:0}16%{opacity:1;transform:none;clip-path:inset(0 60% 0 0)}
@@ -90,7 +104,7 @@ a{color:inherit;text-decoration:none}
 @keyframes wordSlice{0%,4%{opacity:0}6%{opacity:.9;clip-path:inset(10% 0 60% 0);transform:translateX(30px)}12%{clip-path:inset(70% 0 5% 0);transform:translateX(-30px)}
   18%{opacity:0}60%{opacity:.9;clip-path:inset(40% 0 40% 0);transform:translateX(16px)}64%,100%{opacity:0}}
 .intro-tag{font-family:var(--mono);font-size:11px;letter-spacing:.5em;color:#55555e;text-transform:uppercase;height:1em;opacity:0}
-.on .intro-tag{animation:wordIn .01s 2.4s forwards}
+.on .intro-tag{animation:wordIn .01s 1.5s forwards}
 .intro-bar{position:absolute;bottom:0;left:0;height:2px;background:var(--violet);width:0;box-shadow:0 0 12px var(--violet)}
 
 /* ---------- NAV ---------- */
@@ -113,7 +127,7 @@ section{position:relative;padding:120px clamp(20px,6vw,96px)}
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:64px 64px;mask-image:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%);opacity:.55}
 #hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;padding-top:140px}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:12px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey2);display:flex;align-items:center;gap:12px}
 .kicker i{width:8px;height:8px;background:var(--violet);display:inline-block;box-shadow:0 0 10px var(--violet);animation:blink 1.4s steps(1) infinite}
 @keyframes blink{50%{opacity:.15}}
 h1{font-size:clamp(44px,7.4vw,112px);line-height:.92;font-weight:700;color:var(--white);letter-spacing:-.01em;margin:26px 0 28px;text-transform:uppercase}
@@ -173,10 +187,10 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 .svc:hover{background:var(--panel)}
 .svc::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--violet);transition:width .5s cubic-bezier(.7,0,.3,1)}
 .svc:hover::after{width:100%}
-.svc .idx{font-family:var(--mono);font-size:11px;color:#4a4a52;letter-spacing:.2em}
+.svc .idx{font-family:var(--mono);font-size:12px;color:#7a7a83;letter-spacing:.2em}
 .svc h3{font-size:30px;color:var(--white);margin:30px 0 14px;text-transform:uppercase;letter-spacing:.02em}
 .svc p{line-height:1.65;color:var(--grey)}
-.svc ul{list-style:none;margin-top:26px;font-family:var(--mono);font-size:12px;color:#6b6b74;line-height:2.1}
+.svc ul{list-style:none;margin-top:26px;font-family:var(--mono);font-size:13px;color:#a3a3ac;line-height:2.1}
 .svc li::before{content:"> ";color:var(--violet)}
 .svc .icon{width:44px;height:44px;border:1px solid var(--line2);display:grid;place-items:center;margin-top:24px}
 .svc .icon svg{width:22px;height:22px;stroke:var(--grey2);fill:none;stroke-width:1.5}
@@ -207,7 +221,7 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 @keyframes shotG{33%{clip-path:inset(20% 0 50% 0);transform:translateX(-10px)}66%{clip-path:inset(60% 0 10% 0);transform:translateX(10px)}}
 .case .meta{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-top:1px solid var(--line)}
 .case h4{color:var(--white);font-size:22px;text-transform:uppercase;letter-spacing:.03em}
-.case .tags{font-family:var(--mono);font-size:11px;color:#62626b;letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
+.case .tags{font-family:var(--mono);font-size:12px;color:#9a9aa3;letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
 .case .arrow{width:42px;height:42px;border:1px solid var(--line2);display:grid;place-items:center;transition:.3s;color:var(--grey)}
 .case:hover .arrow{background:var(--white);color:#000;transform:rotate(-45deg)}
 .case .badge{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.2em;padding:5px 9px;background:rgba(0,0,0,.6);border:1px solid #2a2a31;color:var(--grey2);text-transform:uppercase}
@@ -220,7 +234,7 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 .proj-tabs{display:flex;gap:0;border:1px solid var(--line);border-bottom:0;width:max-content;max-width:100%;overflow-x:auto}
 .proj-tabs button{font:inherit;cursor:pointer;background:none;border:0;border-right:1px solid var(--line);color:var(--grey);padding:14px 22px;display:flex;gap:12px;align-items:baseline;white-space:nowrap;font-size:15px;transition:color .2s,background .2s}
 .proj-tabs button:last-child{border-right:0}
-.proj-tabs button span{font-family:var(--mono);font-size:11px;color:#55555e}
+.proj-tabs button span{font-family:var(--mono);font-size:12px;color:#8a8a93}
 .proj-tabs button:hover{color:var(--white)}
 .proj-tabs button.on{background:var(--panel);color:var(--white)}
 .proj-tabs button.on span{color:var(--violet2)}
@@ -264,7 +278,7 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 .poster:hover .play{border-color:var(--violet)}
 .poster.gone{opacity:0;pointer-events:none;transition:opacity .4s}
 @media (max-width:600px){.poster .play{font-size:10px;letter-spacing:.1em;padding:12px 14px;white-space:normal;width:max-content;max-width:86%}.poster .play b{flex:none;width:28px;height:28px}}
-.feat-note{font-family:var(--mono);font-size:11px;color:#5a5a63;letter-spacing:.08em;text-align:center}
+.feat-note{font-family:var(--mono);font-size:12px;color:#8a8a93;letter-spacing:.08em;text-align:center}
 @media (max-width:960px){.feat{grid-template-columns:1fr;padding:24px}.case.third{grid-column:span 12}.dev-toggle{align-self:center}}
 
 /* ---------- PILLARS ---------- */
@@ -288,7 +302,7 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 .stat{padding:34px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat .n{font-size:58px;font-weight:700;color:var(--white);line-height:1}
 .stat .n sup{font-size:24px;color:var(--violet2);vertical-align:top}
-.stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#62626b;text-transform:uppercase;margin-top:12px}
+.stat .l{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:#9a9aa3;text-transform:uppercase;margin-top:12px}
 
 /* ---------- PROCESS ---------- */
 .process{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
@@ -304,7 +318,7 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 #contact h2{font-size:clamp(44px,9vw,140px);line-height:.9}
 #contact p{color:var(--grey);margin:26px auto 46px;max-width:520px;line-height:1.6}
 .term{max-width:620px;margin:60px auto 0;text-align:left;border:1px solid var(--line2);background:#08080a;font-family:var(--mono);font-size:13px}
-.term .tb{padding:10px 14px;border-bottom:1px solid var(--line);color:#4a4a52;font-size:11px;letter-spacing:.15em;display:flex;justify-content:space-between}
+.term .tb{padding:10px 14px;border-bottom:1px solid var(--line);color:#7a7a83;font-size:11px;letter-spacing:.15em;display:flex;justify-content:space-between}
 .term .tx{padding:18px;color:var(--grey2);line-height:1.9}
 .term .tx .p{color:var(--violet2)}
 .term .tx a{color:var(--white);border-bottom:1px dashed #555}
@@ -316,7 +330,7 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 .cform{max-width:620px;margin:0 auto;text-align:left;display:grid;gap:18px}
 .cform .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .cform label{display:grid;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
-.cform label em{font-style:normal;color:#55555e;letter-spacing:.05em;text-transform:none}
+.cform label em{font-style:normal;color:#8a8a93;letter-spacing:.05em;text-transform:none}
 .cform input,.cform select,.cform textarea{font:16px var(--disp);color:var(--white);background:#0a0a0c;border:1px solid var(--line2);padding:13px 14px;border-radius:0;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;text-transform:none;letter-spacing:0}
 .cform textarea{resize:vertical;min-height:120px}
 .cform select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),linear-gradient(135deg,var(--grey) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
@@ -330,8 +344,36 @@ h2{font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--white);text-transf
 .fstat a{color:var(--white);border-bottom:1px dashed #555}
 @media (max-width:600px){.cform .row2{grid-template-columns:1fr}}
 
-footer{border-top:1px solid var(--line);padding:34px clamp(20px,6vw,96px);display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:#4a4a52;text-transform:uppercase;flex-wrap:wrap;gap:16px}
+footer{border-top:1px solid var(--line);padding:34px clamp(20px,6vw,96px);display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:#82828b;text-transform:uppercase;flex-wrap:wrap;gap:16px}
 footer img{height:28px;opacity:.7}
+
+
+/* ---------- mobile menu ---------- */
+.burger{display:none;width:44px;height:44px;background:none;border:1px solid var(--line2);cursor:pointer;position:relative;margin-left:12px}
+.burger i{position:absolute;left:12px;right:12px;height:1px;background:var(--white);transition:transform .3s,top .3s}
+.burger i:first-child{top:17px}.burger i:last-child{top:25px}
+.burger[aria-expanded=true] i:first-child{top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:49;background:#050506;display:flex;flex-direction:column;justify-content:center;padding:90px 28px 40px;gap:6px}
+.mnav[hidden]{display:none}
+.mnav>a{font-size:34px;font-weight:700;text-transform:uppercase;color:var(--white);padding:10px 0;border-bottom:1px solid var(--line)}
+.mnav>a::before{content:"// ";color:var(--violet);font-size:18px;vertical-align:middle}
+.mnav-foot{margin-top:28px;display:grid;gap:10px;font-family:var(--mono);font-size:14px;color:var(--grey2)}
+.foot-area{color:#9a9aa3}
+@media (max-width:960px){.burger{display:block}nav .cta-sm{display:none}}
+
+@media (max-width:600px){
+  .proj-tabs{width:100%;display:grid;grid-template-columns:1fr;border-bottom:0}
+  .proj-tabs button{border-right:0;border-bottom:1px solid var(--line);white-space:normal}
+  footer{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+/* ---------- pause motion ---------- */
+.still-btn{position:fixed;left:16px;bottom:16px;z-index:60;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--grey2);background:rgba(5,5,6,.85);border:1px solid var(--line2);padding:10px 12px;min-height:40px;cursor:pointer}
+.still-btn:hover,.still-btn:focus-visible{color:var(--white);border-color:var(--violet)}
+body.still *,body.still *::before,body.still *::after{animation-play-state:paused!important}
+body.still #noise,body.still .scan::after{display:none}
+@media (max-width:600px){.still-btn{left:auto;right:12px;bottom:12px;padding:8px 10px;font-size:11px}}
 
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -367,12 +409,12 @@ footer img{height:28px;opacity:.7}
   <div class="boot" id="boot"></div>
   <div class="intro-stage" id="stage">
     <div class="glitch-img">
-      <img class="base" src="assets/bear.png" alt="">
-      <img class="r" src="assets/bear.png" alt="">
-      <img class="c" src="assets/bear.png" alt="">
-      <img class="s s1" src="assets/bear.png" alt="">
-      <img class="s s2" src="assets/bear.png" alt="">
-      <img class="s s3" src="assets/bear.png" alt="">
+      <img class="base" src="assets/bear.webp" alt="">
+      <img class="r" src="assets/bear.webp" alt="">
+      <img class="c" src="assets/bear.webp" alt="">
+      <img class="s s1" src="assets/bear.webp" alt="">
+      <img class="s s2" src="assets/bear.webp" alt="">
+      <img class="s s3" src="assets/bear.webp" alt="">
       <div class="eye-flash"></div>
     </div>
     <div class="glitch-word">
@@ -391,7 +433,7 @@ footer img{height:28px;opacity:.7}
 
 <!-- ============ NAV ============ -->
 <nav>
-  <a href="#hero" class="brand"><img src="assets/bear.png" alt="Slate bear"><img class="wm" src="assets/wordmark.png" alt="Slate Digital Design"></a>
+  <a href="#hero" class="brand"><img src="assets/bear.webp" alt="Slate bear"><img class="wm" src="assets/wordmark.png" alt="Slate Digital Design"></a>
   <div class="links">
     <a href="#services">Services</a>
     <a href="#work">Work</a>
@@ -399,7 +441,12 @@ footer img{height:28px;opacity:.7}
     <a href="#process">Process</a>
   </div>
   <a href="#contact" class="cta-sm">Start a project</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </nav>
+<div class="mnav" id="mnav" hidden>
+  <a href="#services">Services</a><a href="#work">Work</a><a href="#pillars">Pillars</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  <div class="mnav-foot"><a href="tel:+12485210616">(248) 521-0616</a><a href="mailto:slatedigitalweb@gmail.com">slatedigitalweb@gmail.com</a></div>
+</div>
 
 <main>
 <!-- ============ HERO ============ -->
@@ -422,9 +469,9 @@ footer img{height:28px;opacity:.7}
     <div class="coords tl">SYS.SLATE // v4.0</div>
     <div class="coords br">STATUS: ONLINE<br>SIGNAL: ENCRYPTED</div>
     <div class="bear" id="heroBear">
-      <img class="main" src="assets/bear.png" alt="Slate bear mark">
-      <img class="ghost gr" src="assets/bear.png" alt="">
-      <img class="ghost gc" src="assets/bear.png" alt="">
+      <img class="main" src="assets/bear.webp" alt="Slate bear mark">
+      <img class="ghost gr" src="assets/bear.webp" alt="">
+      <img class="ghost gc" src="assets/bear.webp" alt="">
       <div class="eye"></div>
     </div>
   </div>
@@ -595,10 +642,11 @@ footer img{height:28px;opacity:.7}
 </section>
 </main>
 
+<button class="still-btn" id="stillBtn" aria-pressed="false" title="Pause background motion">❚❚ Pause motion</button>
 <footer>
   <img src="assets/wordmark.png" alt="Slate Digital Design">
   <span>© <span id="yr"></span> Slate Digital Design</span>
-  <span>Design · Manage · Host</span>
+  <span class="foot-area">Serving Southeast Michigan · Macomb to Monroe</span>
 </footer>
 
 <script>
@@ -616,7 +664,7 @@ footer img{height:28px;opacity:.7}
     cx.putImageData(img,0,0);
   }
   let nt = 0;
-  (function loop(t){ if (t - nt > 90){ noise(); nt = t; } requestAnimationFrame(loop); })(0);
+  (function loop(t){ if (t - nt > 90 && !document.body.classList.contains('still') && !document.hidden){ noise(); nt = t; } requestAnimationFrame(loop); })(0);
 
   /* ---------- intro ---------- */
   const intro = document.getElementById('intro'), boot = document.getElementById('boot'),
@@ -636,18 +684,19 @@ footer img{height:28px;opacity:.7}
     timers.forEach(clearTimeout);
     intro.classList.add('out');
     document.body.classList.remove('locked');
-    setTimeout(() => { intro.remove(); startPage(); }, reduce ? 0 : 900);
+    setTimeout(() => { intro.remove(); startPage(); }, reduce ? 0 : 600);
   }
   intro.addEventListener('click', finish);
   addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); });
 
-  if (reduce || /[?&]sent=1/.test(location.search)){ finish(); }
+  let seen = false; try { seen = sessionStorage.getItem('slateIntro') === '1'; sessionStorage.setItem('slateIntro','1'); } catch (_) {}
+  if (reduce || seen || /[?&]sent=1/.test(location.search)){ finish(); }
   else {
-    lines.forEach((l, i) => T(() => { boot.innerHTML += l + '\n'; }, 120 + i*170));
-    T(() => stage.classList.add('on'), 1000);
-    T(() => typeTag('ELITE  WEB  OPERATIONS'), 3500);
-    bar.animate([{width:'0%'},{width:'100%'}], {duration:5000, easing:'cubic-bezier(.6,0,.4,1)', fill:'forwards'});
-    T(finish, 5300);
+    lines.forEach((l, i) => T(() => { boot.innerHTML += l + '\n'; }, 40 + i*70));
+    T(() => stage.classList.add('on'), 250);
+    T(() => typeTag('ELITE  WEB  OPERATIONS'), 1750);
+    bar.animate([{width:'0%'},{width:'100%'}], {duration:2700, easing:'cubic-bezier(.6,0,.4,1)', fill:'forwards'});
+    T(finish, 2800);
   }
   function typeTag(s){
     const chars = '!<>-_\\/[]{}=+*^?#01';
@@ -707,7 +756,7 @@ footer img{height:28px;opacity:.7}
         shot:'jyg', desc:'A full coaching platform for a PGA golf instructor. Players can learn about private, group and remote coaching, book lessons straight from the site, and upload swing videos to a remote review room for feedback.',
         tags:['Lesson booking','Remote swing review room','Team training portal','Design & hosting'],
         pages:[['Home','index.html'],['Private coaching','private.html'],['Group coaching','group.html'],['Swing review room','swing.html'],['Team portal','training.html']] },
-      { name:'My Cleaning & Lighting', url:'/mycleaning-lighting-website/', show:'mycleaningandlighting.com', link:'/mycleaning-lighting-website/',
+      { name:'My Cleaning & Lighting', url:'https://mycleaningandlighting.com/', show:'mycleaningandlighting.com', link:'https://mycleaningandlighting.com/',
         shot:'mcl', desc:'A site for a permanent LED and landscape lighting company in Downriver and Metro Detroit. It opens with a cinematic lights-on intro, lets homeowners tap through every light and seasonal look, and has a quote designer where they upload a photo of their home and draw exactly where they want lights.',
         tags:['Lights-on intro animation','Interactive product explorer','Photo quote designer','Design & hosting'],
         pages:[['Home',''],['What we install','#services'],['Seasonal looks','#scenes'],['Recent installs','#work'],['Quote designer','#quote'],['About the crew','about/']] },
@@ -812,6 +861,26 @@ footer img{height:28px;opacity:.7}
       st.className = 'fstat ok'; st.textContent = '> message received. We will get back to you soon.';
       history.replaceState(null, '', location.pathname + '#contact');
     }
+  }
+
+
+  /* ---------- mobile menu ---------- */
+  {
+    const b = document.getElementById('burger'), m = document.getElementById('mnav');
+    const set = open => { b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); m.hidden = !open; document.body.style.overflow = open ? 'hidden' : ''; };
+    b.addEventListener('click', () => set(m.hidden));
+    m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) set(false); });
+  }
+
+
+  /* ---------- pause motion ---------- */
+  {
+    const sb = document.getElementById('stillBtn');
+    const apply = on => { document.body.classList.toggle('still', on); sb.setAttribute('aria-pressed', on); sb.textContent = on ? '▶ Play motion' : '❚❚ Pause motion'; };
+    let on = false; try { on = localStorage.getItem('slateStill') === '1'; } catch (_) {}
+    apply(on);
+    sb.addEventListener('click', () => { on = !on; apply(on); try { localStorage.setItem('slateStill', on ? '1' : '0'); } catch (_) {} });
   }
 
   // marquee
